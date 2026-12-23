@@ -1,10 +1,12 @@
 package vectorstore
 
+import "context"
+
 type VectorStore interface {
-	Search()
-	Upsert()
-	Delete()
-	EnsureCollection()
+	Search(ctx context.Context, request SearchRequest) ([]SearchResult, error)
+	Upsert(ctx context.Context, points []Point) error
+	DeleteByDocument(ctx context.Context, documentID string) error
+	EnsureCollection(ctx context.Context) error
 }
 
 type Point struct {

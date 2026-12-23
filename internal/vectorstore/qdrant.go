@@ -380,3 +380,5 @@ func responseError(resp *http.Response) error {
 	body, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
 	return fmt.Errorf("Qdrant returned HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 }
+
+var _ VectorStore = (*QdrantStore)(nil)
